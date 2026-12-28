@@ -1,0 +1,23 @@
+FROM node:24-alpine AS frontend
+WORKDIR /frontend
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+FROM python:3.13-slim AS production
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    APP_ENV=production DEV_LOGIN_ENABLED=false SERVE_FRONTEND=true PORT=8080
+WORKDIR /app
+COPY backend/requirements.lock ./
+RUN pip install --no-cache-dir -r requirements.lock \
+    && groupadd --system app && useradd --system --gid app app
+COPY --chown=app:app backend/ ./
+COPY --from=frontend --chown=app:app /frontend/dist/ /app/frontend_dist/
+RUN mkdir -p /app/staticfiles && chown app:app /app/staticfiles
+USER app
+RUN APP_ENV=test DJANGO_SECRET_KEY=collectstatic-build-only \
+    POSTGRES_DB=unused POSTGRES_USER=unused POSTGRES_PASSWORD=unused \
+    python manage.py collectstatic --noinput
+EXPOSE 8080
+CMD ["sh", "-c", "exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8080} --workers 2 --access-logfile - --error-logfile - --access-logformat '%(h)s %(m)s %(U)s %(s)s %(L)s' --timeout 60"]

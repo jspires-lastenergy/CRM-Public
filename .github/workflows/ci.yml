@@ -1,0 +1,50 @@
+name: CRM checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Create disposable development configuration
+        run: python scripts/init_local.py
+      - name: Build development containers
+        run: docker compose build
+      - name: Start isolated CI database
+        run: docker compose up -d --wait db
+      - name: Check migrations
+        run: docker compose run --rm backend python manage.py makemigrations --check --dry-run
+      - name: Test backend with a separate test database
+        run: docker compose run --rm -e APP_ENV=test -e DEV_LOGIN_ENABLED=false backend python manage.py test --noinput
+      - name: Check and build frontend
+        run: docker compose run --rm --no-deps frontend npm run build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Browser tests on an isolated copy of the app
+        run: bash e2e/run.sh
+      - name: Keep the browser test report when tests fail
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 7
+      - name: Build production targets
+        run: |
+          docker build --target production -t crm-backend:ci backend
+          docker build --target production -t crm-frontend:ci frontend
+          docker build --file Dockerfile.cloudrun -t crm-cloudrun:ci .
+      - name: Verify packaged Cloud Run image
+        run: python scripts/verify_cloudrun_image.py crm-cloudrun:ci
+      - name: Verify Cloud Run database privilege separation
+        run: python scripts/verify_cloudrun_database.py crm-cloudrun:ci
+      - name: Clean up disposable CI resources
+        if: always()
+        run: docker compose down --volumes

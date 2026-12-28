@@ -1,0 +1,3 @@
+Logo and favicon: neutral placeholders; replace with your own.
+Blinker font: https://fonts.google.com/specimen/Blinker
+License: OFL.txt

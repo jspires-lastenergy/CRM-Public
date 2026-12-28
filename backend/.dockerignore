@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+.env
+.venv
+staticfiles
+templates/*.png
+templates/*.jpg
+templates/*.webp
+templates/*.pptx
+# Real workbooks are reference material only and never go into the image (crm/workbook_template is the data-free copy).
+templates/*.xlsx
+templates/*.xlsm
+templates/*.csv

@@ -1,0 +1,4 @@
+.gcloudignore
+.git
+#!include:.gitignore
+#!include:.dockerignore

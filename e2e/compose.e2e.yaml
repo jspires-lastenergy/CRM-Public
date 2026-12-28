@@ -1,0 +1,19 @@
+# Isolated end-to-end copy of the app (project "crm-skeleton-e2e"): its own database volume and ports, and email always off,
+# whatever the developer's .env says. Used by e2e/run.sh locally and in CI.
+services:
+  backend:
+    ports: !override
+      - "127.0.0.1:8200:8000"
+    environment:
+      APP_ENV: development
+      DEV_LOGIN_ENABLED: "true"
+      REPORT_EMAIL_ENABLED: "false"
+      INTAKE_IMAP_ENABLED: "false"
+      GMAIL_SENDING_ENABLED: "false"
+      # The tests click through the whole site as one person, far faster than anyone works.
+      API_USER_RATE: "5000/min"
+  frontend:
+    ports: !override
+      - "127.0.0.1:3200:3000"
+  mail-poller:
+    profiles: ["never"]

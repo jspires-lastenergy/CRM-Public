@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<!-- Source of crm-overview.png (attached to welcome emails). Re-render: cd e2e && node render-overview.mjs -->
+<head>
+<meta charset="utf-8">
+<title>How the CRM works</title>
+<style>
+  @font-face { font-family: Blinker; src: url('../../../frontend/public/brand/blinker-regular.ttf'); font-weight: 400; }
+  @font-face { font-family: Blinker; src: url('../../../frontend/public/brand/blinker-semibold.ttf'); font-weight: 600; }
+  @font-face { font-family: Blinker; src: url('../../../frontend/public/brand/blinker-bold.ttf'); font-weight: 700; }
+  :root { --navy:#1f2942; --indigo:#414a62; --ivory:#fbf8ed; --coral:#e37056; --coral-tint:#f9e2dd; --line:#d6d3c8; --card:#fffdf7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 600px; padding: 32px 28px 28px; font-family: Blinker, Arial, sans-serif; color: var(--navy); background: var(--ivory); font-size: 16px; line-height: 1.4; }
+  .eyebrow { font-size: 12px; letter-spacing: 2px; font-weight: 700; margin: 0 0 6px; }
+  h1 { font-size: 30px; margin: 0 0 20px; line-height: 1.1; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .num { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--ivory); font-weight: 700; font-size: 20px; display: grid; place-items: center; }
+  .card { background: var(--card); border: 1.5px solid var(--navy); border-radius: 10px; padding: 12px 16px; }
+  .card h2 { font-size: 19px; margin: 0 0 2px; }
+  .card p { margin: 0; }
+  .where { font-weight: 600; color: var(--coral); font-size: 15px; }
+  .down { margin: 0 0 0 19px; width: 2px; height: 18px; background: var(--navy); }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .way { background: var(--coral-tint); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+  .way b { display: block; font-size: 16px; }
+  .ladder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 10px; }
+  .rung { text-align: center; padding: 6px 2px; border-radius: 6px; background: var(--navy); color: var(--ivory); font-weight: 600; font-size: 14px; line-height: 1.2; }
+  .rung span { display: block; font-weight: 400; font-size: 13px; }
+  .rung:nth-child(1) { opacity: .55; } .rung:nth-child(2) { opacity: .66; } .rung:nth-child(3) { opacity: .77; } .rung:nth-child(4) { opacity: .88; }
+  .feeds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .feed { border-top: 3px solid var(--coral); padding-top: 6px; font-size: 15px; }
+  .feed b { display: block; font-size: 16px; }
+</style>
+</head>
+<body>
+  <p class="eyebrow">CORPORATE DEVELOPMENT</p>
+  <h1>How the CRM works</h1>
+
+  <div class="step"><div class="num">1</div><div class="card">
+    <h2>Organization</h2>
+    <p class="where">Deal Tracker → + New Organization</p>
+    <p>One row per counterparty, with its ORG number, record type, stage, lead and next step.</p>
+  </div></div>
+  <div class="down"></div>
+
+  <div class="step"><div class="num">2</div><div class="card">
+    <h2>Contacts</h2>
+    <p class="where">Organization page → + New Contact</p>
+    <p>The people you speak to there. The organization's lead is their owner.</p>
+  </div></div>
+  <div class="down"></div>
+
+  <div class="step"><div class="num">3</div><div class="card">
+    <h2>Log every touchpoint</h2>
+    <p>Channel, milestone, summary and the next step agreed.</p>
+    <div class="ways">
+      <div class="way"><b>+ Log Activity</b>On the organization page or the Dashboard.</div>
+      <div class="way"><b>Forward an email</b>To crm@example.com, then accept it in Email Staging.</div>
+    </div>
+    <div class="ladder" aria-label="Milestones and the Outreach Level they set">
+      <div class="rung">Sent<span>1</span></div><div class="rung">Reply<span>2</span></div><div class="rung">Meeting<span>3</span></div><div class="rung">NDA<span>4</span></div><div class="rung">Site Screen<span>5</span></div>
+    </div>
+    <p style="margin-top:6px;font-size:15px">The highest milestone reached sets the Outreach Level.</p>
+  </div></div>
+  <div class="down"></div>
+
+  <div class="step"><div class="num">4</div><div class="card">
+    <h2>Everything updates</h2>
+    <div class="feeds">
+      <div class="feed"><b>Deal Tracker</b>Last interaction, days since, stale and overdue flags.</div>
+      <div class="feed"><b>Dashboard</b>Your next steps and the team pipeline by stage.</div>
+      <div class="feed"><b>Excel export</b>The Commercial Workbook, in the same columns.</div>
+    </div>
+  </div></div>
+</body>
+</html>

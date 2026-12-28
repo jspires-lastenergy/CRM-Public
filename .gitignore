@@ -1,0 +1,27 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+node_modules/
+dist/
+staticfiles/
+output/
+.playwright-cli/
+.env.*
+!.env.example
+!.env.*.example
+deploy/gcp/*.local.json
+# Business workbooks with real data stay local.
+/*.xlsx
+/*.xlsm
+/*.csv
+# Browser test output and saved sign-ins.
+e2e/state/
+e2e/test-results/
+e2e/playwright-report/
+
+# Real workbooks are reference material only: never commit or build them in. The export template is created from them without data.
+**/*.xlsx
+**/*.xlsm
+!backend/crm/workbook_template/*.xlsx

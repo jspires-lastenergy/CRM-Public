@@ -1,0 +1,11 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<3.17
+django-allauth[socialaccount]>=65.13,<66
+psycopg[binary]>=3.2,<4
+gunicorn>=23,<24
+whitenoise>=6.9,<7
+
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+defusedxml==0.7.1
+olefile==0.47

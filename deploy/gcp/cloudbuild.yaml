@@ -1,0 +1,14 @@
+# Build/push only. This file does not deploy or grant access.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --file=Dockerfile.cloudrun
+      - --tag=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/crm:${_IMAGE_TAG}
+      - .
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/crm:${_IMAGE_TAG}
+substitutions:
+  _REGION: us-east1
+  _REPOSITORY: crm
+timeout: 1200s
